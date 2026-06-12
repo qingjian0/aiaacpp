@@ -1,0 +1,23 @@
+{
+  "name": "@aacp/desktop-ui",
+  "version": "1.0.0",
+  "description": "AACP Desktop - Electron 桌面应用",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "build": "npm run build:electron && npm run copy:ui",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "copy:ui": "node -e \"const {cpSync,mkdirSync,existsSync}=require('fs'); existsSync('dist-electron')||mkdirSync('dist-electron',{recursive:true}); cpSync('src/ui','dist-electron',{recursive:true}); console.log('UI copied')\"",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.electron.json --noEmit"
+  },
+  "dependencies": {
+    "@aacp/core": "^1.0.0",
+    "@aacp/gateway": "^1.0.0",
+    "@aacp/runtime": "^1.0.0",
+    "electron": "^28.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

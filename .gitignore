@@ -1,0 +1,23 @@
+node_modules/
+dist/
+dist-electron/
+*.log
+
+# AACP data
+.aacp/
+*.sqlite
+*.db
+
+# Build artifacts
+*.tsbuildinfo
+out/
+build/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Environment
+.env
+.env.local

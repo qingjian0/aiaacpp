@@ -1,0 +1,25 @@
+{
+  "name": "aacp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Agent Control Platform - 统一管理 Claude Code / Codex / Gemini CLI / OpenCode / Provider / MCP",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run build && npm run start -w @aacp/desktop-ui",
+    "start": "npm run build && electron apps/desktop-ui",
+    "clean": "rm -rf packages/*/dist services/*/dist apps/*/dist apps/*/dist-electron",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "typescript": "^5.4.0"
+  }
+}

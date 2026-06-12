@@ -1,0 +1,24 @@
+{
+  "name": "@aacp/runtime",
+  "version": "1.0.0",
+  "description": "AACP Runtime Adapters - 应用配置同步（Claude Code / Codex / Gemini CLI / OpenCode）",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@aacp/core": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}

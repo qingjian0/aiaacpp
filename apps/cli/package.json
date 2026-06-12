@@ -1,0 +1,23 @@
+{
+  "name": "@aacp/cli",
+  "version": "1.0.0",
+  "description": "AACP CLI - 端到端验收工具（不依赖图形界面）",
+  "main": "dist/index.js",
+  "bin": {
+    "aacp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test:acceptance": "node dist/acceptance.js"
+  },
+  "dependencies": {
+    "@aacp/core": "^1.0.0",
+    "@aacp/gateway": "^1.0.0",
+    "@aacp/runtime": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}
