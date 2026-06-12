@@ -622,6 +622,11 @@ const APP_TYPES = [
   { type: "claude-code", label: "Claude Code" },
   { type: "codex", label: "Codex (OpenAI)" },
   { type: "gemini-cli", label: "Gemini CLI" },
+  { type: "opencode", label: "OpenCode" },
+  { type: "openclaw", label: "OpenClaw" },
+  { type: "hermes", label: "Hermes Agent" },
+  { type: "cursor", label: "Cursor Editor" },
+  { type: "windsor", label: "Windsor" },
 ];
 
 async function applicationMenu(rl: any) {

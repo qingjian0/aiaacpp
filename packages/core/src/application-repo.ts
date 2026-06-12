@@ -202,5 +202,49 @@ export function getPredefinedApplications(): Array<{
         return `${home}/.opencode/config.json`;
       },
     },
+    {
+      type: "openclaw",
+      name: "OpenClaw",
+      defaultConfigPath: (platform) => {
+        const home = process.env.HOME || process.env.USERPROFILE || "";
+        if (platform === "win32") {
+          return `${home}\\.openclaw\\config.json`;
+        }
+        return `${home}/.openclaw/config.json`;
+      },
+    },
+    {
+      type: "hermes",
+      name: "Hermes Agent",
+      defaultConfigPath: (platform) => {
+        const home = process.env.HOME || process.env.USERPROFILE || "";
+        if (platform === "win32") {
+          return `${home}\\.hermes\\config.json`;
+        }
+        return `${home}/.hermes/config.json`;
+      },
+    },
+    {
+      type: "cursor",
+      name: "Cursor Editor",
+      defaultConfigPath: (platform) => {
+        const home = process.env.HOME || process.env.USERPROFILE || "";
+        if (platform === "win32") {
+          return `${home}\\.cursor\\config.json`;
+        }
+        return `${home}/.cursor/config.json`;
+      },
+    },
+    {
+      type: "windsor",
+      name: "Windsor",
+      defaultConfigPath: (platform) => {
+        const home = process.env.HOME || process.env.USERPROFILE || "";
+        if (platform === "win32") {
+          return `${home}\\.windsor\\config.json`;
+        }
+        return `${home}/.windsor/config.json`;
+      },
+    },
   ];
 }

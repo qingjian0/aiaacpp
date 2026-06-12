@@ -71,7 +71,9 @@ export type ApplicationType =
   | "gemini-cli"
   | "opencode"
   | "openclaw"
-  | "hermes";
+  | "hermes"
+  | "cursor"
+  | "windsor";
 
 export type AppStatus = "installed" | "running" | "stopped" | "not-installed";
 

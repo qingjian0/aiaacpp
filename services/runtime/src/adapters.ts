@@ -406,6 +406,251 @@ export const OpenCodeAdapter: AppRuntimeAdapter = {
 };
 
 // ------------------------------
+// OpenClaw Adapter（开源 AI 代码编辑器）
+// 配置文件: ~/.openclaw/config.json
+// ------------------------------
+export const OpenClawAdapter: AppRuntimeAdapter = {
+  type: "openclaw",
+  displayName: "OpenClaw",
+
+  defaultConfigPath: (platform) => path.join(os.homedir(), ".openclaw", "config.json"),
+
+  syncProvider(configPath: string, provider: Provider, options: { model?: string } = {}): SyncResult {
+    const backup = backupFile(configPath);
+    const existing = readJsonFile(configPath);
+
+    const newConfig = {
+      ...existing,
+      ai: {
+        provider: provider.type,
+        apiKey: resolveApiKey(provider),
+        baseUrl: getEndpointUrl(provider),
+        model: options.model || getDefaultModel(provider.type),
+        enabled: true,
+      },
+    };
+
+    writeJsonFile(configPath, newConfig);
+
+    return {
+      success: true,
+      message: `OpenClaw 配置已同步至 ${configPath}`,
+      modifiedFiles: [configPath, ...(backup ? [backup] : [])],
+    };
+  },
+
+  syncMCP(configPath: string, mcps: Resource[]): SyncResult {
+    const backup = backupFile(configPath);
+    const existing = readJsonFile(configPath);
+
+    const mcpList: Array<{ name: string; command: string; args: string[] }> = [];
+    for (const mcp of mcps) {
+      const spec = parseMCPSpec(mcp);
+      if (spec) {
+        const args = Array.isArray(spec.args)
+          ? spec.args
+          : String(spec.args || "").split(/\s+/).filter(Boolean);
+
+        mcpList.push({ name: mcp.id, command: spec.command || "npx", args });
+      }
+    }
+
+    const newConfig = { ...existing, mcp: { tools: mcpList } };
+    writeJsonFile(configPath, newConfig);
+
+    return {
+      success: true,
+      message: `OpenClaw MCP 已同步（${mcpList.length} 个工具）`,
+      modifiedFiles: [configPath, ...(backup ? [backup] : [])],
+    };
+  },
+};
+
+// ------------------------------
+// Hermes Adapter（本地 AI 代理框架）
+// 配置文件: ~/.hermes/config.json
+// ------------------------------
+export const HermesAdapter: AppRuntimeAdapter = {
+  type: "hermes",
+  displayName: "Hermes Agent",
+
+  defaultConfigPath: (platform) => path.join(os.homedir(), ".hermes", "config.json"),
+
+  syncProvider(configPath: string, provider: Provider, options: { model?: string } = {}): SyncResult {
+    const backup = backupFile(configPath);
+    const existing = readJsonFile(configPath);
+
+    const newConfig = {
+      ...existing,
+      agents: {
+        default: {
+          provider: provider.type,
+          apiKey: resolveApiKey(provider),
+          endpoint: getEndpointUrl(provider),
+          model: options.model || getDefaultModel(provider.type),
+        },
+      },
+    };
+
+    writeJsonFile(configPath, newConfig);
+
+    return {
+      success: true,
+      message: `Hermes 配置已同步至 ${configPath}`,
+      modifiedFiles: [configPath, ...(backup ? [backup] : [])],
+    };
+  },
+
+  syncMCP(configPath: string, mcps: Resource[]): SyncResult {
+    const backup = backupFile(configPath);
+    const existing = readJsonFile(configPath);
+
+    const mcpList: Array<{ name: string; command: string; args: string[] }> = [];
+    for (const mcp of mcps) {
+      const spec = parseMCPSpec(mcp);
+      if (spec) {
+        const args = Array.isArray(spec.args)
+          ? spec.args
+          : String(spec.args || "").split(/\s+/).filter(Boolean);
+
+        mcpList.push({ name: mcp.id, command: spec.command || "npx", args });
+      }
+    }
+
+    const newConfig = { ...existing, tools: mcpList };
+    writeJsonFile(configPath, newConfig);
+
+    return {
+      success: true,
+      message: `Hermes MCP 已同步（${mcpList.length} 个工具）`,
+      modifiedFiles: [configPath, ...(backup ? [backup] : [])],
+    };
+  },
+};
+
+// ------------------------------
+// Cursor Adapter（AI 代码编辑器）
+// 配置文件: ~/.cursor/config.json
+// ------------------------------
+export const CursorAdapter: AppRuntimeAdapter = {
+  type: "cursor",
+  displayName: "Cursor Editor",
+
+  defaultConfigPath: (platform) => path.join(os.homedir(), ".cursor", "config.json"),
+
+  syncProvider(configPath: string, provider: Provider, options: { model?: string } = {}): SyncResult {
+    const backup = backupFile(configPath);
+    const existing = readJsonFile(configPath);
+
+    const newConfig = {
+      ...existing,
+      providers: {
+        [provider.type]: {
+          apiKey: resolveApiKey(provider),
+          baseUrl: getEndpointUrl(provider),
+          model: options.model || getDefaultModel(provider.type),
+        },
+      },
+      activeProvider: provider.type,
+    };
+
+    writeJsonFile(configPath, newConfig);
+
+    return {
+      success: true,
+      message: `Cursor 配置已同步至 ${configPath}`,
+      modifiedFiles: [configPath, ...(backup ? [backup] : [])],
+    };
+  },
+
+  syncMCP(configPath: string, mcps: Resource[]): SyncResult {
+    const backup = backupFile(configPath);
+    const existing = readJsonFile(configPath);
+
+    const mcpList: Array<{ name: string; command: string; args: string[] }> = [];
+    for (const mcp of mcps) {
+      const spec = parseMCPSpec(mcp);
+      if (spec) {
+        const args = Array.isArray(spec.args)
+          ? spec.args
+          : String(spec.args || "").split(/\s+/).filter(Boolean);
+
+        mcpList.push({ name: mcp.id, command: spec.command || "npx", args });
+      }
+    }
+
+    const newConfig = { ...existing, mcpTools: mcpList };
+    writeJsonFile(configPath, newConfig);
+
+    return {
+      success: true,
+      message: `Cursor MCP 已同步（${mcpList.length} 个工具）`,
+      modifiedFiles: [configPath, ...(backup ? [backup] : [])],
+    };
+  },
+};
+
+// ------------------------------
+// Windsor Adapter（AI 协作编辑器）
+// 配置文件: ~/.windsor/config.json
+// ------------------------------
+export const WindsorAdapter: AppRuntimeAdapter = {
+  type: "windsor",
+  displayName: "Windsor",
+
+  defaultConfigPath: (platform) => path.join(os.homedir(), ".windsor", "config.json"),
+
+  syncProvider(configPath: string, provider: Provider, options: { model?: string } = {}): SyncResult {
+    const backup = backupFile(configPath);
+    const existing = readJsonFile(configPath);
+
+    const newConfig = {
+      ...existing,
+      llm: {
+        type: provider.type,
+        apiKey: resolveApiKey(provider),
+        apiBase: getEndpointUrl(provider),
+        model: options.model || getDefaultModel(provider.type),
+      },
+    };
+
+    writeJsonFile(configPath, newConfig);
+
+    return {
+      success: true,
+      message: `Windsor 配置已同步至 ${configPath}`,
+      modifiedFiles: [configPath, ...(backup ? [backup] : [])],
+    };
+  },
+
+  syncMCP(configPath: string, mcps: Resource[]): SyncResult {
+    const backup = backupFile(configPath);
+    const existing = readJsonFile(configPath);
+
+    const mcpList: Array<{ name: string; command: string; args: string[] }> = [];
+    for (const mcp of mcps) {
+      const spec = parseMCPSpec(mcp);
+      if (spec) {
+        const args = Array.isArray(spec.args)
+          ? spec.args
+          : String(spec.args || "").split(/\s+/).filter(Boolean);
+
+        mcpList.push({ name: mcp.id, command: spec.command || "npx", args });
+      }
+    }
+
+    const newConfig = { ...existing, extensions: mcpList };
+    writeJsonFile(configPath, newConfig);
+
+    return {
+      success: true,
+      message: `Windsor MCP 已同步（${mcpList.length} 个扩展）`,
+      modifiedFiles: [configPath, ...(backup ? [backup] : [])],
+    };
+  },
+};
+
+// ------------------------------
 // Adapter Registry
 // ------------------------------
 const _registry: Map<string, AppRuntimeAdapter> = new Map();
@@ -413,6 +658,10 @@ _registry.set(ClaudeCodeAdapter.type, ClaudeCodeAdapter);
 _registry.set(CodexAdapter.type, CodexAdapter);
 _registry.set(GeminiCLIAdapter.type, GeminiCLIAdapter);
 _registry.set(OpenCodeAdapter.type, OpenCodeAdapter);
+_registry.set(OpenClawAdapter.type, OpenClawAdapter);
+_registry.set(HermesAdapter.type, HermesAdapter);
+_registry.set(CursorAdapter.type, CursorAdapter);
+_registry.set(WindsorAdapter.type, WindsorAdapter);
 
 export function getAdapter(type: string): AppRuntimeAdapter | null {
   return _registry.get(type) || null;
